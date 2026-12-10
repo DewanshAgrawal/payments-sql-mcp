@@ -1,0 +1,23 @@
+[project]
+name = "payments-sql-mcp"
+version = "0.1.0"
+description = "Read-only SQL MCP server for card-payments analytics, with a parser-based SQL guard"
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.3", "sqlglot>=25"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+payments-sql-mcp = "payments_sql_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
